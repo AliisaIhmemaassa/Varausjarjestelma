@@ -25,7 +25,7 @@ function setLoading(isLoading) {
 }
 
 async function unlock() {
-    const email = process.env.E_MAIL;
+    const email = "daniel.brown23103@gmail.com";
     if (!email) {
         throw new Error("E_MAIL is not set");
     }
