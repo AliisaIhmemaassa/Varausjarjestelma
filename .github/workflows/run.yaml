@@ -13,6 +13,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node script.js
+      - run: node scripts/script.js
         env:
           E_MAIL: ${{ secrets.E_MAIL }}
