@@ -16,22 +16,42 @@ const borderYear = 10;
 
 // ─── Auth ─────────────────────────────────────────────────────────────────────
 
+function setLoading(isLoading) {
+    const btn = document.getElementById('lock-btn');
+    btn.disabled = isLoading;
+    btn.classList.toggle('loading', isLoading);
+    btn.textContent = isLoading ? '' : 'Kirjaudu sisään';
+    document.getElementById('lock-input').disabled = isLoading;
+}
+
 async function unlock() {
     const email = process.env.E_MAIL;
     if (!email) {
         throw new Error("E_MAIL is not set");
     }
-    const password = document.getElementById('lock-input').value;
+    const input = document.getElementById('lock-input');
+    const password = input.value;
     const errEl = document.getElementById('lock-error');
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) {
-        errEl.textContent = 'Väärä salasana.';
-        errEl.style.display = 'block';
-        document.getElementById('lock-input').value = '';
-        document.getElementById('lock-input').focus();
-    } else {
+
+    errEl.style.display = 'none';
+    setLoading(true);
+
+    try {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
         showApp();
         subscribeRealtime();
+        input.value = '';
+        errEl.style.display = 'none'; errEl.value = '';
+    } catch (error) {
+        console.error(error);
+        const wrongPassword = error.code === 'invalid_credentials';
+        errEl.textContent = wrongPassword ? 'Väärä salasana.' : 'Yhteysvirhe, yritä uudelleen.';
+        errEl.style.display = 'block';
+        input.value = '';
+    } finally {
+        setLoading(false);
+        input.focus();
     }
 }
 

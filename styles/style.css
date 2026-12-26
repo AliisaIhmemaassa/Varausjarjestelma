@@ -146,6 +146,28 @@ header p {
 }
 .lock-btn:hover { background: var(--accent-dark); }
 
+.lock-btn.loading::after {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-left: 8px;
+    vertical-align: middle;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.lock-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
 .lock-error { font-size: 12px; color: var(--danger); margin-top: 8px; display: none; }
 
 /* ─── Main calendar ───────────────────────────────────────────────────────── */
