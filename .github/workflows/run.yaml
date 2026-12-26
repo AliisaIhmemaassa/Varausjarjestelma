@@ -1,0 +1,18 @@
+name: Run script
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:      # adds a manual "Run workflow" button
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node script.js
+        env:
+          E_MAIL: ${{ secrets.E_MAIL }}
